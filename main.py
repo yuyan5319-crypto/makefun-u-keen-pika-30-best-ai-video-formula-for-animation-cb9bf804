@@ -13,6 +13,23 @@ from pathlib import Path
 # its place against the judge's five criteria - full formula, character
 # lock, sound lock, quality lock, clarity/repeatability - applied scene
 # by scene to the example story, Milo the Orange Cat and the Rain Lantern.
+#
+# Why these fixed numbers:
+# - Seed 4242 is arbitrary but FROZEN: the value does not matter, the
+#   fact that it never changes between scenes does. Re-rolling the seed
+#   is the single most common way a character drifts.
+# - Motion 4/10 keeps limbs and cloth moving without warping the face;
+#   higher motion is where AI video smears eyes and scarves first.
+# - The -12/-18/-24 dB mix ladder (voice above SFX above music) is set
+#   once for the whole short, so a quiet scene never suddenly drowns
+#   the dialogue and a loud scene never buries the score.
+# - Carrying the last frame of each scene as the first frame of the
+#   next is the cheapest continuity trick available: the generator
+#   starts from the exact pixels it just produced, so lighting, fur
+#   colour and scarf fold have nowhere to drift to.
+# - The 1000-character gate forced the density: the sheet is quoted
+#   once, everything else is a pointer back to it ("same sheet, seed,
+#   voice, score"), which is itself the discipline the formula teaches.
 ENTRY = """LOCK-3 FORMULA
 
 CHARACTER LOCK: Sheet pasted verbatim into every prompt: "Milo, small orange tabby, big green eyes, blue knitted scarf." Seed 4242. Same ref image first.
